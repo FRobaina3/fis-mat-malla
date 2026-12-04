@@ -1,7 +1,7 @@
 //Imprime una materia
 function imprimir(materia,contenedor){
   contenedor.innerHTML += `<div><button class="${materia.id} ${contenedor.id} noDisponible" data-creditos="${materia.creditos}" 
-  onclick="cambiarEstado('${materia.id}')">${materia.nombre} (${materia.creditos})</button>
+  onclick="cambiarEstado('${materia.id}')">${materia.nombre} (${materia.creditos})</button> 
   <button class="${materia.id}Opciones materiaOpciones " onclick="ventanaOpcionesMateria('${materia.id}')"> ... </button>
   </div>`;
 }
@@ -592,6 +592,9 @@ function imprimirCondiciones(materiaId){
       imprimirCondicion(i,valor);
       i++;
     }
+  } else{
+    let condicionesHtml=document.getElementById("opcionesMateriaCondiciones");
+    condicionesHtml.innerHTML="<p class='tituloOpcionesMateria'>Se debe satisfaser alguno de los siguientes grupos de previas:</p><p class='textoOpcionesMateria'>-- </p>";
   }
 }
 function imprimirBotonRevalidar(materiaId){

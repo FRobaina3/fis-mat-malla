@@ -73,6 +73,20 @@ const matematicas=[
     previasCurso:["CDIVV", "GAL1"],
     creditosPorArea: new Map()
     }, 
+    {id:"FundCombi", //
+    nombre:"Fundamentos de Combinatoria",
+    creditos:9,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map()
+    },     
+    {id:"TeoGrafos", //
+    nombre:"Teoria de Grafos",
+    creditos:6,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map()
+    }, 
     {id:"MD1", //1023
     nombre:"Matematica Discreta 1",
     creditos:9,
@@ -101,6 +115,20 @@ const matematicas=[
     previasCurso:["CV"],
     creditosPorArea: new Map()
     },
+   {id:"Herramientas de Modelización y Análisis", //
+    nombre:"Herramientas de Modelización y Análisis",
+    creditos:6,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map()
+    },
+    {id:"Lógica de Primer Ordenen", //
+    nombre:"Lógica de Primer Ordenen",
+    creditos:6,
+    previasExamen:[],
+    previasCurso:["Herramientas de Modelización y Análisis"],
+    creditosPorArea: new Map()
+    },
     {id:"Logica", //1027
     nombre:"Logica",
     creditos:12,
@@ -108,6 +136,7 @@ const matematicas=[
     previasCurso:["MD1"],
     creditosPorArea: new Map()
     },
+
     {id:"TyAR", //1886
     nombre:"Topologia y Analisis Real",
     creditos:10,
@@ -333,6 +362,20 @@ const computacionCientifica=[
     previasCurso:[],
     creditosPorArea: new Map([["creditosModeladoFiscoMatematico",20], ["creditosCienciasBasicas",140], ["creditosComputacionCientifica",35]])
     },
+    {id:"ProgImp", //
+    nombre:"Programacion Imperativa",
+    creditos:10,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map()
+    }, 
+    {id:"EstructurasDeDatosYAlgoritmos", //
+    nombre:"Estructuras de Datos y Algoritmos",
+    creditos:12,
+    previasExamen:[],
+    previasCurso:["ProgImp"],
+    creditosPorArea: new Map()
+    }, 
     {id:"P1", //1373
     nombre:"Programacion 1",
     creditos:10,
@@ -1030,7 +1073,7 @@ const areaDeFormacionTecnologica=[
         },
         
     },
-    creditosPorArea: new Map([["creditosmatematicas",50],["creditosfisica",50]])
+    creditosPorArea: new Map([["creditosmatematicas",50]])
     },
     {id:"RedComp",//1446
     nombre:"Redes de Computadoras",
@@ -1165,7 +1208,7 @@ const areaDeFormacionTecnologica=[
     {id:"TL",//1325
     nombre:"Teoria de Lenguajes",
     creditos:12,
-    previasExamen:["P3"],
+    previasExamen:["P2"],
     previasCurso:[],
     condicionesPrevias:{
         cond1:{
