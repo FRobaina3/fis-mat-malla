@@ -22,7 +22,7 @@ const matematicas=[
     creditos:4,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
     },
     {id:"CDIV", //1061
     nombre:"Calculo DIV",
@@ -73,7 +73,7 @@ const matematicas=[
     previasCurso:["CDIVV", "GAL1"],
     creditosPorArea: new Map()
     }, 
-    {id:"FundCombi", //
+    {id:"FundCombi", //2044
     nombre:"Fundamentos de Combinatoria",
     creditos:9,
     previasExamen:[],
@@ -85,21 +85,26 @@ const matematicas=[
     creditos:6,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
     }, 
     {id:"MD1", //1023
     nombre:"Matematica Discreta 1",
     creditos:9,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    seDicta:"noSeDicta",
+    remplazadaPor:["Fundamentos de Combinatoria", "Teoria de Grafos"]
     }, 
     {id:"MD2", //1026
     nombre:"Matematica Discreta 2",
     creditos:9,
     previasExamen:["GAL1"],
     previasCurso:["MD1"],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    seDicta:"noSeDicta",
+    remplazadaPor:["Teoria de Grafos", "Estructuras de Datos y Algoritmos"]
     },
     {id:"EcDif", //1064
     nombre:"Int. a las Ecuaciones Diferenciales",
@@ -115,18 +120,18 @@ const matematicas=[
     previasCurso:["CV"],
     creditosPorArea: new Map()
     },
-   {id:"Herramientas de Modelización y Análisis", //
+   {id:"HerramientasDeModelizaciónYAnálisis", //2046
     nombre:"Herramientas de Modelización y Análisis",
     creditos:6,
     previasExamen:[],
     previasCurso:[],
     creditosPorArea: new Map()
     },
-    {id:"Lógica de Primer Ordenen", //
-    nombre:"Lógica de Primer Ordenen",
+    {id:"LogicaDePrimerOrdenen", //2048
+    nombre:"Logica de Primer Ordenen",
     creditos:6,
     previasExamen:[],
-    previasCurso:["Herramientas de Modelización y Análisis"],
+    previasCurso:["HerramientasDeModelizaciónYAnálisis"],
     creditosPorArea: new Map()
     },
     {id:"Logica", //1027
@@ -134,7 +139,9 @@ const matematicas=[
     creditos:12,
     previasExamen:[],
     previasCurso:["MD1"],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    seDicta:"noSeDicta",
+    remplazadaPor:["Herramientas de Modelización y Análisis", "Logica de Primer Orden"]
     },
 
     {id:"TyAR", //1886
@@ -362,40 +369,126 @@ const computacionCientifica=[
     previasCurso:[],
     creditosPorArea: new Map([["creditosModeladoFiscoMatematico",20], ["creditosCienciasBasicas",140], ["creditosComputacionCientifica",35]])
     },
-    {id:"ProgImp", //
+    {id:"ProgImp", //1375F
     nombre:"Programacion Imperativa",
     creditos:10,
     previasExamen:[],
     previasCurso:[],
     creditosPorArea: new Map()
     }, 
-    {id:"EstructurasDeDatosYAlgoritmos", //
+    {id:"EstructurasDeDatosYAlgoritmos", //1376
     nombre:"Estructuras de Datos y Algoritmos",
     creditos:12,
-    previasExamen:[],
+    previasExamen:["P1"],
     previasCurso:["ProgImp"],
+    condicionesPrevias:{
+        cond1:{
+            previasExamen:["P1"],
+            previasCurso:[],
+        },
+        cond2:{
+            previasExamen:[],
+            previasCurso:["ProgImp"],           
+        },
+    },
     creditosPorArea: new Map()
-    }, 
+    },
+    {id:"ProgramacionOrientadaAObjetos", //
+    nombre:"Programacion Orientada a Objetos",
+    creditos:10,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    },
+   {id:"PrincipiosDeIngenieríaDeSoftware", //
+    nombre:" Principios de Ingeniería de Software",
+    creditos:10,
+    previasExamen:["ProgramacionOrientadaAObjetos"],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2028",
+    },
+   {id:"BasesDeDatos", //
+    nombre:"Bases de Datos",
+    creditos:10,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    },
+   {id:"Algoritmos", //
+    nombre:"Algoritmos",
+    creditos:4,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    },
+   {id:"AnalisisDeProblemasComputacionales", //
+    nombre:"Análisis de Problemas Computacionales",
+    creditos:8,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2028"
+    },
+   {id:"TeoriaDeLaComputacion", //
+    nombre:"Teoria de la Computacion ",
+    creditos:10,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2028"
+    },
+   {id:"ComputacionParalelaYDistribuida", //
+    nombre:"Computación Paralela y Distribuida",
+    creditos:8,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2028"
+    },
+    {id:"SistemasOperativos2028", //
+    nombre:"Sistemas Operativos 2028",
+    creditos:8,
+    previasExamen:[],
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2028"
+    },
+     
     {id:"P1", //1373
     nombre:"Programacion 1",
     creditos:10,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    seDicta:"noSeDicta",
+    remplazadaPor:["Programacion Imperativa"]
     }, 
     {id:"P2", //1321
     nombre:"Programacion 2",
     creditos:12,
     previasExamen:[],
     previasCurso:["P1"],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    seDicta:"noSeDicta",
+    remplazadaPor:["Estructuras de Datos y Algoritmos"]
     }, 
     {id:"P3", //1323
     nombre:"Programacion 3",
     creditos:15,
     previasExamen:["P1","MD1"],
     previasCurso:["P2"],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    seDicta:"noSeDicta",
+    remplazadaPor:["Algoritmos","Análisis de Problemas Computacionales"]
     }, 
     {id:"P4", //1324
     nombre:"Programacion 4",
@@ -412,22 +505,10 @@ const computacionCientifica=[
             previasCurso:[],           
         }
     },
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    remplazadaPor:["Programacion Orientada a Objetos"],
+    fin:"2028",
     }, 
-    //CREO QUE NO EXISTE
-    // {id:"MNEPDE",
-    // nombre:"Met. Num. para Ecu. en DPE ", // METODOS NUMERICOS PARA ECUACIONES EN DERIVADAS PARCIALES ESTACIONARIAS
-    // creditos:,
-    // previasExamen:[],
-    // previasCurso:[],
-    // condicionesPrevias:{
-    //     cond1:{
-    //         previasExamen:[],
-    //         previasCurso:[],
-    //     }
-    // },
-    // creditosPorArea: new Map()
-    // }, 
 
     {id:"IntME", //475
     nombre:"Int. a los Métodos Estadísticos",
@@ -1014,8 +1095,12 @@ const areaDeFormacionTecnologica=[
             previasCurso:[],
         },
     },
-    creditosPorArea: new Map([["creditosfisica", 50],["creditosmatematicas",50]])
+    creditosPorArea: new Map([["creditosfisica", 50],["creditosmatematicas",50]]),
+    seDicta:"noSeDicta", 
+    remplazadaPor:["Bases de Datos"]   
     },
+
+
     {id:"FRA",//1857
     nombre:"Fundamenetos de la Robotica Autonoma",
     creditos:7,
@@ -1075,6 +1160,25 @@ const areaDeFormacionTecnologica=[
     },
     creditosPorArea: new Map([["creditosmatematicas",50]])
     },
+    {id:"RedComp2028", //
+    nombre:"Redes de Computadoras 2028",
+    creditos:10,
+    previasExamen:[], 
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2028"
+    },
+    {id:"IngSoftAvanzada", //
+    nombre:"Ingenieria de Software avanzada (2029)",
+    creditos:10,
+    previasExamen:[], 
+    previasCurso:[],
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2029"
+    },
+
     {id:"RedComp",//1446
     nombre:"Redes de Computadoras",
     creditos:12,
@@ -1090,7 +1194,9 @@ const areaDeFormacionTecnologica=[
             previasCurso:[],
         },
     },
-    creditosPorArea: new Map([["creditosmatematicas",50],["creditosfisica",50]])
+    creditosPorArea: new Map([["creditosmatematicas",50],["creditosfisica",50]]),
+    remplazadaPor:["Redes de Computadoras (2028)"],
+    fin:"2028",
     },
     {id:"RedDat",//5824
     nombre:"Redes de Datos 1",
@@ -1158,7 +1264,9 @@ const areaDeFormacionTecnologica=[
             previasCurso:[],
         },
     },
-    creditosPorArea: new Map([["creditosmatematicas", 50], ["creditosfisica", 50]])
+    creditosPorArea: new Map([["creditosmatematicas", 50], ["creditosfisica", 50]]),
+    remplazadaPor:["Sistemas Operativos 2028","Computación Paralela y Distribuida"],
+    fin:"2028"
     },
     {id:"SubMT",//5514
     nombre:"Subestaciones en Media Tension",
@@ -1220,7 +1328,9 @@ const areaDeFormacionTecnologica=[
             previasCurso:[],
         },
     },
-    creditosPorArea: new Map([["creditosfisica",50], ["creditosmatematicas",50]])
+    creditosPorArea: new Map([["creditosfisica",50], ["creditosmatematicas",50]]),
+    remplazadaPor:["Teoria de la Computacion"],
+    Fin:2028,
     },
     {id:"TrEE",//5520
     nombre:"Transporte de Energia Electrica",
@@ -1314,6 +1424,21 @@ const Talleres=[
     previasExamen:[],
     previasCurso:["seys","teocirc","FExp1","ElecMag"],
     creditosPorArea: new Map([["creditosfisica",35],["creditosmatematicas",50]])
+    },
+    {id:"TallerDeDesarrollo2028",
+    nombre:"Taller de desarrollo 2028",
+    creditos:15,
+    previasExamen:[],
+    previasCurso:[],
+    condicionesPrevias:{
+        cond1:{
+            previasExamen:[],
+            previasCurso:[],
+        },
+    },
+    creditosPorArea: new Map(),
+    incorporada:"noIncorporada",
+    inicio:"2028",
     },
     // {id:"",
     // nombre:"",

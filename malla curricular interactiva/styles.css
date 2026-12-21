@@ -424,8 +424,8 @@ a{
     border-radius: 10px;
 }
 .examenAprobado:hover{
-    background-color: rgb(0, 150, 0); /* Verde más oscuro */
-    border: 2px solid rgb(0, 255, 0); /* Verde brillante */
+    background-color: rgb(0, 150, 0); 
+    border: 2px solid rgb(0, 255, 0);
 }
 .revalida{
     background-color: rgb(65, 159, 65); 
@@ -435,6 +435,41 @@ a{
     background-color: rgb(65, 159, 65); 
     border: 2px solid rgb(255, 255, 255);
 }
+.noSeDicta{
+    background-color: rgb(187, 181, 181); 
+    border:2px solid rgb(255, 255, 255);
+    color:rgb(0, 0, 0);
+    font-size:medium;
+    font-weight:500;
+    text-align:center;
+    height:fit-content;
+    width:fit-content;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 10px;
+}
+/* .noSeDicta:hover{
+    background-color: rgb(255, 255, 255); 
+    border:2px solid rgb(29, 26, 26);
+} */
+.noIncorporada{
+    background-color: rgb(241, 205, 1); 
+    border:2px solid rgb(243, 111, 23);
+    color:#9e0c07;
+    font-size:medium;
+    font-weight:500;
+    text-align:center;
+    height:fit-content;
+    width:fit-content;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 10px;
+}
+.noIncorporada:hover{
+    background-color: rgb(248, 244, 31); 
+    border:2px solid rgb(241, 222, 201);
+}
+
 
 .materiaOpciones {
     color: #fff;

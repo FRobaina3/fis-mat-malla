@@ -1,14 +1,37 @@
+
 //Imprime una materia
 function imprimir(materia,contenedor){
-  contenedor.innerHTML += `<div><button class="${materia.id} ${contenedor.id} noDisponible" data-creditos="${materia.creditos}" 
+  contenedor.innerHTML += `<div class="${materia.id}Div"><button class="${materia.id} ${contenedor.id}" data-creditos="${materia.creditos}" 
   onclick="cambiarEstado('${materia.id}')">${materia.nombre} (${materia.creditos})</button> 
   <button class="${materia.id}Opciones materiaOpciones " onclick="ventanaOpcionesMateria('${materia.id}')"> ... </button>
-  </div>`;
+  </div>`;  
+  let listBtnDiv=document.getElementsByClassName(materia.id+"Div");
+  for (const btnDiv of listBtnDiv){
+    let listBtn=document.getElementsByClassName(materia.id);
+    if(esMateriaNoIncorporada(materia.id)){
+      for(const btn of listBtn){
+        btn.classList.add("disponible");
+        btn.classList.add("noIncorporada");
+      }
+      btnDiv.innerHTML +=`<button onclick="ventanaAdvertenciasMateria('${materia.id}')"><p>⚠️</p></button>`;
+    }else if(esMateriaNoSeDicta(materia.id)){
+      for(const btn of listBtn){
+        btn.classList.add("noSeDicta");
+      }
+      btnDiv.innerHTML +=`<button onclick="ventanaAdvertenciasMateria('${materia.id}')" ><p>⚠️</p></button>`;
+    }else{
+      for(const btn of listBtn){
+        btn.classList.add("noDisponible");
+      } 
+      if("fin" in materia || "inicio" in materia || "remplazadaPor" in materia){
+        btnDiv.innerHTML +=`<button onclick="ventanaAdvertenciasMateria('${materia.id}')" ><p>⚠️</p></button>`;
+      }
+    }
+  }
 }
 
 function ocultarMostrarClass(clase){
-  lista=document.getElementsByClassName(clase);
-  
+  lista=document.getElementsByClassName(clase); 
   lista.forEach(elem=>{elem.classList.toggle("oculto")});
 }
 function ocultarMostrarIdElemento(idElem){
@@ -160,7 +183,7 @@ function disponible(materiaId){
 //marca como disponible las materias que no tienen previas
 function actualizarDisponiblesInicial(){
   materiasMap.forEach(mat=>{
-   if(disponible(mat.id)){
+   if(!esMateriaNoSeDicta(mat.id) && disponible(mat.id)){
     habilitar(mat.id,1);
    }else{
     habilitar(mat.id,0);
@@ -173,7 +196,7 @@ function actualizarDisponibles(){
     if(materiaHabilitaMap.has(idAprovada)){
       let habilitadasSet= materiaHabilitaMap.get(idAprovada);
       habilitadasSet.forEach(mat=>{ 
-        if(disponible(mat)){
+        if(!esMateriaNoSeDicta(mat) && disponible(mat)){
           habilitar(mat,1);
         }else{
           habilitar(mat,0);
@@ -183,7 +206,7 @@ function actualizarDisponibles(){
   }
   for (const [contador, setMaterias] of contadorHabilitaMap) {
     for (const mat of setMaterias) {
-      if(disponible(mat)){
+      if(!esMateriaNoSeDicta(mat) && disponible(mat)){
         habilitar(mat,1);
       }else{
         habilitar(mat,0);
@@ -272,15 +295,23 @@ function actualizarNoDisponible(materiaId){
 function cambiarEstado(materiaId){
   const buttonList=document.getElementsByClassName(materiaId);
   for(const btn of buttonList){
-    if(! btn.classList.contains("revalida")){
-      if( ! btn.classList.contains("noDisponible")){     
+    if(! btn.classList.contains("revalida") && !btn.classList.contains("noSeDicta")){
+      if(!btn.classList.contains("noDisponible")){     
         let estActual=estados.find(m=>btn.classList.contains(m));
         btn.classList.remove(estActual);
         let estActualI=estados.indexOf(estActual);
-        btn.classList.add(estados[(estActualI+1) % estados.length ]);   
+        btn.classList.add(estados[(estActualI+1) % estados.length ]);        
+        if(esMateriaNoIncorporada(materiaId)){
+          if(btn.classList.contains("cursoAprobado")){
+           btn.classList.remove("noIncorporada");
+          }
+          if(btn.classList.contains("disponible")){
+            btn.classList.add("noIncorporada");
+          }
+        };
       }
-      if( btn.classList.contains("noDisponible") || btn.classList.contains("disponible") ){
-          window.requestAnimationFrame(()=>actualizarNoDisponible(materiaId));
+      if( btn.classList.contains("noDisponible") || btn.classList.contains("disponible")){
+        window.requestAnimationFrame(()=>actualizarNoDisponible(materiaId));
       }else if(btn.classList.contains("cursoAprobado")){
           materiasAprobadasMap.set(materiaId,"cursoAprobado");
       }else if(btn.classList.contains("examenAprobado")){
@@ -293,6 +324,15 @@ function cambiarEstado(materiaId){
     sumaCreditosSimultaneo();
   });
 
+}
+
+function esMateriaNoIncorporada(materiaId){
+  let mat=materiasMap.get(materiaId);
+  return mat.incorporada==="noIncorporada";
+}
+function esMateriaNoSeDicta(materiaId){
+  let mat=materiasMap.get(materiaId);
+  return mat.seDicta === "noSeDicta";
 }
 
 
@@ -465,7 +505,7 @@ function ocultarMostrarIdElemento(idElem){
 
 
 /**
- * Determina si un botón debe mostrarse u ocultarse según el filtro
+ * Determina si una materia debe mostrarse u ocultarse según el filtro
  */
 function actualizarVisibilidad(btn) {
   // 1. Buscamos qué filtro está marcado en este preciso momento
@@ -500,7 +540,7 @@ function actualizarVisibilidad(btn) {
   }
 }
 function iniciarSistemaMaterias() {
-    const botones = document.querySelectorAll('button.disponible, button.noDisponible, button.cursoAprobado, button.examenAprobado');
+    const botones = document.querySelectorAll('button.disponible, button.noDisponible, button.cursoAprobado, button.examenAprobado, button.noIncorporada, button.noSeDicta, button.revalida');
     const radios = document.querySelectorAll('input[name="opcion-materias"]');
 
     // --- CONFIGURACIÓN DEL OBSERVER ---
@@ -627,6 +667,47 @@ function ventanaOpcionesMateria(materiaId){
   ocultarMostrarIdElemento('opcionesMateria-overlay');
 }
 
+function imprimirRemplazoMateria(materiaId){
+  let materia=materiasMap.get(materiaId);
+  let setRemplazo=materia.remplazadaPor;
+  let condicionesHtml=document.getElementById("remplazoMateria");
+  condicionesHtml.innerHTML='<p>Esta materia ya no se dicta, fue remplazada por: '+setRemplazo.join(", ")+'</p>';
+}
+function imprimirInicioFinMateria(materiaId){
+  let materia=materiasMap.get(materiaId);
+  let condicionesHtml=document.getElementById("fechaFinInicio");
+  if("fin" in materia){
+    condicionesHtml.innerHTML="<p>Se deja de dictar en "+materia.fin+"</p>";
+  }else if("inicio" in materia){
+    condicionesHtml.innerHTML="<p> Se comienza a dictar en "+materia.inicio+"</p>";
+  }
+}
+function imprimirAdvertenciasMateriaNoIncorporada (materiaId){
+  let condicionesHtml=document.getElementById("advertenciasMateriaPrevias");
+  condicionesHtml.innerHTML="<p>Esta materia no está incorporada en la carrera todavía. "+
+  "Sus previas pueden no ser iguales a las de otras carreras (puede requerir un minimo de creditos). "+
+  "Tampoco se sabe a que grupo aporta creditos </p>";
+}
+function limpiarAdvertenciasMateria(){
+  let condicionesHtml=document.getElementById("advertenciasMateriaPrevias");
+  condicionesHtml.innerHTML="";
+  let condicionesHtml2=document.getElementById("remplazoMateria");
+  condicionesHtml2.innerHTML="";
+  let condicionesHtml3=document.getElementById("fechaFinInicio");
+  condicionesHtml3.innerHTML="";
+}
+function ventanaAdvertenciasMateria(materiaId){
+  limpiarAdvertenciasMateria();
+  ocultarMostrarIdElemento('advertenciasMateria-overlay');
+  if("remplazadaPor" in materiasMap.get(materiaId)){
+    imprimirRemplazoMateria(materiaId);
+  }
+  if(esMateriaNoIncorporada(materiaId)){
+    imprimirAdvertenciasMateriaNoIncorporada(materiaId);
+  }  
+  imprimirInicioFinMateria(materiaId);
+}
+
 function revalidarMateria(materiaId){
   const buttonList=document.getElementsByClassName(materiaId);
   const interruptor=document.getElementById("revalidaSwitch");
@@ -638,8 +719,14 @@ function revalidarMateria(materiaId){
         btn.classList.add("examenAprobado");  
         btn.classList.add("revalida");
         materiasAprobadasMap.set(materiaId,"cursoAprobado");
+        if(esMateriaNoSeDicta(materiaId)){
+          btn.classList.remove("noSeDicta");
+        }
       }else{
         interruptor.checked=true;
+        if(esMateriaNoSeDicta(materiaId)){
+          btn.classList.add("noSeDicta");
+        }
       }
     }
   }else{
@@ -648,6 +735,9 @@ function revalidarMateria(materiaId){
         btn.classList.remove("examenAprobado");  
         btn.classList.remove("revalida");
         btn.classList.add("noDisponible");
+        if(esMateriaNoSeDicta(materiaId)){
+          btn.classList.add("noSeDicta");
+        }
         materiasAprobadasMap.delete(materiaId);
         window.requestAnimationFrame(()=>actualizarNoDisponible(materiaId));
       }      
