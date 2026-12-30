@@ -4,6 +4,7 @@ const totalCreditosMap= new Map();
 const materiaHabilitaMap=new Map(); // a cada materia.id le asigna un set con los id de las materias que habilita
 const contadorHabilitaMap=new Map(); //a cada contador de creditos se le asigna un set con las materias que habilita
 const materiasAprobadasMap= new Map();// tiene la materia.id y si tiene curso o examen aprobado
+const materiasNoDebeTenerSet=new Set();//tiene el id todas las materias que tienen la condicion "noDebeTener"
 
 //Las previas son para tomar el curso, no para tomar el examen.
 // Hay algunas materia que tienen la condicion no debe tener aprobadas:... estas condiciones no estan tenidas en cuenta
@@ -157,8 +158,7 @@ const matematicas=[
     previasExamen:["GAL2","CDIV" ,"CDIVV", "GAL1", "F3", "FExp1", "F1"],
     previasCurso:["ElecMag", "teocirc", "EcDif"], 
     creditosPorArea: new Map([["creditosfisica",45], ["creditosmatematicas",50]])
-    }
-
+    },
 ]
 
 const fisica=[
@@ -708,12 +708,17 @@ const actividadesComplementarias=[
     previasCurso:[],
     creditosPorArea: new Map()
     },
-    {id:"TIIElec",//5904
+   {id:"TIIElec",//5904
     nombre:"Taller intro. Ing. Electrica",
     creditos:6,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    noDebeTener:{
+        previasExamen:["TRepComGrafA"],
+        previasCurso:[],
+        limiteCreditosPorArea: new Map([["creditosGlobal",70]])
+    }
     },
     {id:"TRepComGrafB", //1269
     nombre:"Taller Representacion y Comunicacion  Graf. mod. B",
@@ -819,7 +824,7 @@ const areaDeFormacionTecnologica=[
     creditosPorArea: new Map()
     },
     {id:"CD",//1462
-    nombre:"Comunicaiones digitales",
+    nombre:"Comunicaciones digitales",
     creditos:11,
     previasExamen:["seys","ElecMag","teocirc","P1"],
     previasCurso:["SAM"],
@@ -1349,7 +1354,6 @@ const areaDeFormacionTecnologica=[
     },
     creditosPorArea: new Map()
     },
-
     // {id:"",
     // nombre:"",
     // creditos:,
@@ -1409,7 +1413,12 @@ const Talleres=[
     creditos:4,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    noDebeTener:{
+        previasExamen:["TRepComGrafA"],
+        previasCurso:[],
+        limiteCreditosPorArea: new Map([["creditosGlobal",70]])
+    }
     },
     {id:"TRepComGrafA", //1266
     nombre:"Taller Representacion y Comunicacion  Graf. mod. A",
@@ -1498,6 +1507,14 @@ function agregarMapYRepetidas(mat){
     }else{
         materiasMap.set(mat.id,mat)
     }
+}
+
+function agregarMateriasNoDebeTenerMap(){
+  for(const materia of materiasMap.values()){
+    if('noDebeTener' in materia){
+      materiasNoDebeTenerSet.add(materia.id);
+    }
+  }
 }
 
 

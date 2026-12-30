@@ -74,7 +74,14 @@ function previasInvertidas(){
       agregarContadorHabilita(area,materia.id);
     }
   }    
+}
 
+function agregarMateriasNoDebeTenerSet(){
+  for(const materia of materiasMap.values()){
+    if('noDebeTener' in materia){
+      materiasNoDebeTenerSet.add(materia.id);
+    }
+  }
 }
 
 //Cambia la materia de disponible a no disponible si siono=1, si es =0 la deshabilita. No controla si es valido
@@ -154,6 +161,28 @@ function creditosPorAreaAprobados(previa){
   }
   return aprobo;
 }
+function cumpleNoDebeTener(materia){
+  let res=true;
+  if("noDebeTener" in materia){
+    let i=0;
+    while (res==true && i<materia.noDebeTener.previasCurso.length){
+      let previaC=materia.noDebeTener.previasCurso[i];
+      res=res && !esPreviaAprobada("curso", previaC);
+      i++;
+    }
+    while(res==true && i<materia.noDebeTener.previasExamen.length){
+      let previaE=materia.noDebeTener.previasExamen[i];
+      res=res && !esPreviaAprobada("examen", previaE);
+      i++;
+    }
+    for(const [area, creditos] of materia.noDebeTener.limiteCreditosPorArea){
+      let credActual=Number(document.getElementById(area).dataset.creditos);
+      res=res && (credActual<creditos);
+    } 
+  }
+  return res;
+  
+}
 
 function disponible(materiaId){
   let materia=materiasMap.get(materiaId);
@@ -168,8 +197,6 @@ function disponible(materiaId){
   while(res==true && i<materia.previasExamen.length){
     let previaE=materia.previasExamen[i];
     res=res && esPreviaAprobada("examen", previaE);
-        if(materiaId==="CV"){
-    }
     i++;  
   }
   if(materia.condicionesPrevias){
@@ -177,7 +204,20 @@ function disponible(materiaId){
   }
   res=res && creditosPorAreaAprobados(materia);
 
+  res=res && cumpleNoDebeTener(materia);
+
   return res;
+}
+
+function actualizarMateriasBloqueadas(){
+  materiasNoDebeTenerSet.forEach(matId=>{
+    btn=document.getElementsByClassName(matId);
+    if(!disponible(matId) && btn[0].classList.contains("disponible")){
+      habilitar(matId,0);
+    }else if(disponible(matId)){
+      habilitar(matId,1);
+    }
+  })
 }
 
 //marca como disponible las materias que no tienen previas
@@ -190,6 +230,7 @@ function actualizarDisponiblesInicial(){
    }
   })
 }
+
 //evalua las materias aprovadas y marca cuales estan disponibles
 function actualizarDisponibles(){
   for (const idAprovada of materiasAprobadasMap.keys()){
@@ -321,6 +362,7 @@ function cambiarEstado(materiaId){
   }
   window.requestAnimationFrame(() => {
     actualizarDisponibles();
+    actualizarMateriasBloqueadas();
     sumaCreditosSimultaneo();
   });
 

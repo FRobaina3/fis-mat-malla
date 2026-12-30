@@ -47,7 +47,9 @@ contenedorHtml=document.getElementById("repetidasId");
 
 actualizarDisponiblesInicial();
 
+actualizarMateriasBloqueadas();
 previasInvertidas();
+agregarMateriasNoDebeTenerSet();
 
 actualizarDisponibles();
 desplegarAclaraciones();
