@@ -19,6 +19,8 @@ function imprimir(materia,contenedor){
         btn.classList.add("noSeDicta");
       }
       btnDiv.innerHTML +=`<button onclick="ventanaAdvertenciasMateria('${materia.id}')" ><p>⚠️</p></button>`;
+      btnDiv.innerHTML +=
+      `<button onclick="revalidarMateria('${materia.id}')">Revalidar</button>`;
     }else{
       for(const btn of listBtn){
         btn.classList.add("noDisponible");
@@ -83,12 +85,6 @@ function agregarMateriasNoDebeTenerSet(){
     }
   }
 }
-
-
-
-
-
-
 
 function desplegarAclaraciones(){
   let textList=document.getElementsByClassName("aclaraciones");
@@ -259,7 +255,7 @@ function imprimirBotonRevalidar(materiaId){
   realidarHtml.innerHTML =
    `<p class="tituloOpcionesMateria">Revalidar materia
       <label class="switch">
-        <input type="checkbox" id="revalidaSwitch" onclick="revalidarMateria('${materiaId}')">
+        <input type="checkbox" id="revalidaSwitch" onclick="revalidarMateriaSwitch('${materiaId}')">
         <span class="slider"></span>
       </label>
     </p>`;

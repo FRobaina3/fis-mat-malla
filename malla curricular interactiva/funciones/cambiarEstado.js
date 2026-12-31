@@ -427,8 +427,47 @@ function minimoAlcanzadoGlobal(){
   }       
 }
 
-
 function revalidarMateria(materiaId){
+  const buttonList=document.getElementsByClassName(materiaId);
+  if(!buttonList[0].classList.contains("revalida")){
+    for(const btn of buttonList){
+      if(!btn.classList.contains("examenAprobado")){     
+        let estActual=estados.find(m=>btn.classList.contains(m));
+        btn.classList.remove(estActual);
+        btn.classList.add("examenAprobado");  
+        btn.classList.add("revalida");
+        materiasAprobadasMap.set(materiaId,"cursoAprobado");
+        if(esMateriaNoSeDicta(materiaId)){
+          btn.classList.remove("noSeDicta");
+        }
+      }else{
+        if(esMateriaNoSeDicta(materiaId)){
+          btn.classList.add("noSeDicta");
+        }
+      }
+    } 
+  }else{
+    for(const btn of buttonList){
+      if(btn.classList.contains("revalida") && btn.classList.contains("examenAprobado")){
+        btn.classList.remove("examenAprobado");  
+        btn.classList.remove("revalida");
+        btn.classList.add("noDisponible");
+        if(esMateriaNoSeDicta(materiaId)){
+          btn.classList.add("noSeDicta");
+        }
+        materiasAprobadasMap.delete(materiaId);
+        window.requestAnimationFrame(()=>actualizarNoDisponible(materiaId));
+      }      
+    }
+  }
+  window.requestAnimationFrame(() => {
+    actualizarDisponibles();
+    actualizarMateriasBloqueadas();
+    sumaCreditosSimultaneo();
+  });
+}
+
+function revalidarMateriaSwitch(materiaId){
   const buttonList=document.getElementsByClassName(materiaId);
   const interruptor=document.getElementById("revalidaSwitch");
   if(interruptor.checked){
@@ -443,7 +482,7 @@ function revalidarMateria(materiaId){
           btn.classList.remove("noSeDicta");
         }
       }else{
-        interruptor.checked=true;
+        //interruptor.checked=true;
         if(esMateriaNoSeDicta(materiaId)){
           btn.classList.add("noSeDicta");
         }
@@ -472,4 +511,3 @@ function revalidarMateria(materiaId){
 
 
 }
-
