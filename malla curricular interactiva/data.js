@@ -79,6 +79,11 @@ const matematicas=[
     creditos:9,
     previasExamen:[],
     previasCurso:[],
+    noDebeTener:{
+        previasExamen:["MD1"],
+        previasCurso:[],
+        limiteCreditosPorArea: new Map()
+        },
     creditosPorArea: new Map()
     },     
     {id:"TeoGrafos", //
@@ -126,13 +131,23 @@ const matematicas=[
     creditos:6,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    noDebeTener:{
+        previasExamen:["Logica"],
+        previasCurso:[],
+        limiteCreditosPorArea: new Map(),
+        }   
     },
     {id:"LogicaDePrimerOrdenen", //2048
     nombre:"Logica de Primer Ordenen",
     creditos:6,
     previasExamen:[],
     previasCurso:["HerramientasDeModelizaciónYAnálisis"],
+    noDebeTener:{
+        previasExamen:["Logica"],
+        previasCurso:[],
+        limiteCreditosPorArea: new Map(),
+        },
     creditosPorArea: new Map()
     },
     {id:"Logica", //1027
@@ -187,7 +202,7 @@ const fisica=[
     nombre:"Fisica 3",
     creditos:10,
     previasExamen:[],
-    previasCurso:["CDIV"],
+    previasCurso:["CDIV","F1"],
     creditosPorArea: new Map()
     },    
     {id:"FExp1", //1154
@@ -374,13 +389,18 @@ const computacionCientifica=[
     creditos:10,
     previasExamen:[],
     previasCurso:[],
-    creditosPorArea: new Map()
+    creditosPorArea: new Map(),
+    noDebeTener:{
+        previasExamen:["P1"],
+        previasCurso:[],
+        limiteCreditosPorArea: new Map()
+    }
     }, 
     {id:"EstructurasDeDatosYAlgoritmos", //1376
     nombre:"Estructuras de Datos y Algoritmos",
     creditos:12,
-    previasExamen:["P1"],
-    previasCurso:["ProgImp"],
+    previasExamen:[],
+    previasCurso:[],
     condicionesPrevias:{
         cond1:{
             previasExamen:["P1"],
@@ -391,6 +411,11 @@ const computacionCientifica=[
             previasCurso:["ProgImp"],           
         },
     },
+    noDebeTener:{
+        previasExamen:["P2"],
+        previasCurso:[],
+        limiteCreditosPorArea: new Map()
+        },
     creditosPorArea: new Map()
     },
     {id:"ProgramacionOrientadaAObjetos", //
@@ -718,7 +743,7 @@ const actividadesComplementarias=[
         previasExamen:["TRepComGrafA"],
         previasCurso:[],
         limiteCreditosPorArea: new Map([["creditosGlobal",70]])
-    }
+        }
     },
     {id:"TRepComGrafB", //1269
     nombre:"Taller Representacion y Comunicacion  Graf. mod. B",
