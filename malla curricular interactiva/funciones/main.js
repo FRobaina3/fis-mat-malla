@@ -36,6 +36,13 @@ function imprimirTodo(){
     contenedorHtml=document.getElementById("ModeladoFiscoMatematico");
     modeladoFisicoMatematico.forEach(mat=>imprimir(mat,contenedorHtml));
 
+
+    contenedorHtml=document.getElementById("ActividadesComplementarias");
+    actividadesComplementarias.forEach(mat=>imprimir(mat,contenedorHtml));
+
+    contenedorHtml=document.getElementById("IngenieriaYSociedad");
+    ingenieriaYSociedad.forEach(mat=>imprimir(mat,contenedorHtml));
+
     contenedorHtml=document.getElementById("AreaDeFormacionTecnologica");
     areaDeFormacionTecnologica.forEach(mat=>imprimir(mat,contenedorHtml));
 
